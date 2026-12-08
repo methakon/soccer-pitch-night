@@ -1,5 +1,7 @@
 SUBMIT-READY
-commit: fa0ccfc302ab58b8b9e174dd00ccfb58ff6510cb
+entry commit: fa0ccfc302ab58b8b9e174dd00ccfb58ff6510cb
+  (the deliverable snapshot: LICENSE, main.ts, vendor/, game/, screenshots/.
+   The tip commit adds only this DONE.txt on top of it, so submit either.)
 
 screenshots: 4 (all 1280x720 JPEG, real headless-Chromium renders of game/, each under 256 KiB)
   1. screenshots/full.jpg     116 KiB  — held FULL TIME result panel: "FULL TIME", final score,
