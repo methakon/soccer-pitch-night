@@ -1,0 +1,36 @@
+SUBMIT-READY
+commit: fa0ccfc302ab58b8b9e174dd00ccfb58ff6510cb
+
+screenshots: 4 (all 1280x720 JPEG, real headless-Chromium renders of game/, each under 256 KiB)
+  1. screenshots/full.jpg     116 KiB  — held FULL TIME result panel: "FULL TIME", final score,
+                                         both club names, winner named, clock 90:00
+  2. screenshots/goal.jpg     164 KiB  — a goal being scored: big "GOAL!" banner with the score,
+                                         ball in the net, both goals and the crowd in view
+  3. screenshots/kickoff.jpg  160 KiB  — the opening kickoff at 00:00, 0-0, ball on the centre
+                                         spot, both sides in shape, control ring on the centre-mid
+  4. screenshots/play.jpg     160 KiB  — live open play, score 0-1 (scoring is evidently real),
+                                         ball with trail, dashed aim lane and shot reticle
+
+Cover is full.jpg (first by filename).
+
+Pixel audit, ticked on the actual images:
+  pitch with mown stripes, halfway line and centre circle ......... yes, in all four
+  two goals with nets, both visible .............................. yes, in all four
+  two distinguishable teams (teal Vesper FC / coral Ember Ath) .... yes, in all four
+  the ball, readable against the grass ........................... yes, in all four
+  scoreboard showing two numbers ................................. yes, in all four
+  match clock MM:SS counting ..................................... yes, in all four
+  shot power indicator / player highlight ring / control hint ..... yes, all three
+Across the set: kickoff shot, one shot with a non-0-0 score (0-1 and the goal banner), and the
+final whistle with a held result panel and the winner named.
+
+Verified before writing this file:
+  vendor/makefun-game.ts sha256 = dc67187521b24025ff952f8c231485a6eb92d6d71d29edd2a08154ffb4376129
+    (matches the kit copy byte for byte)
+  game/ 14 files + 1 dir, 111 KiB, no symlinks, zero http(s)/CDN/font references
+  three simulated matches per check produce goals, restarts and a full 90-minute whistle
+  two runs of main.ts write byte-identical output (clean-clone run reproduced it too)
+  out/dossier.json 916 KiB, schema makefun/dossier/v1, 4 images, 114 KiB of source text
+  page title asserted before capture: "Vesper Park — Night Derby"
+  all four screenshots have thousands of distinct colours and differ from one another
+  no output/ or kit files committed; .makefun/owner.json names the signing wallet
