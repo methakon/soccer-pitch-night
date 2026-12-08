@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vesper Park — Night Derby</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #03080d;
+    overflow: hidden;
+    height: 100%;
+  }
+  body {
+    display: block;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    color: #eafffb;
+    -webkit-font-smoothing: antialiased;
+  }
+  #frame {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+  canvas#pitch {
+    display: block;
+    touch-action: none;
+    cursor: crosshair;
+    outline: none;
+    box-shadow: 0 0 80px rgba(0, 0, 0, 0.9);
+  }
+  /* A startup card that fades the moment the game draws a frame, so a capture is never blocked. */
+  #splash {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 50% 45%, #0b2130 0%, #03080d 70%);
+    z-index: 5;
+    transition: opacity 320ms ease;
+  }
+  #splash.gone { opacity: 0; pointer-events: none; }
+  #splash .card { text-align: center; }
+  #splash h1 {
+    margin: 0;
+    font-size: clamp(28px, 4.4vw, 58px);
+    letter-spacing: 0.16em;
+    color: #eafffb;
+    text-shadow: 0 0 24px rgba(46, 230, 207, 0.6);
+  }
+  #splash h2 {
+    margin: 10px 0 18px;
+    font-size: clamp(12px, 1.3vw, 16px);
+    letter-spacing: 0.42em;
+    color: #ffd166;
+    font-weight: 700;
+  }
+  #splash p { margin: 6px 0; color: rgba(190, 235, 235, 0.8); font-size: 13px; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <canvas id="pitch" width="1280" height="720" tabindex="0"></canvas>
+</div>
+<div id="splash">
+  <div class="card">
+    <h1>VESPER PARK</h1>
+    <h2>N I G H T &nbsp; D E R B Y</h2>
+    <p>WASD or arrows to move · Shift to sprint</p>
+    <p>Hold the left mouse button to charge a shot · E to pass · Space to tackle</p>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+<script type="module">
+  // Hide the splash once the game has drawn, and on any input.
+  const hide = () => {
+    const splash = document.getElementById('splash');
+    if (splash) splash.classList.add('gone');
+  };
+  let tries = 0;
+  const tick = () => {
+    if (window.__nightDerby || tries > 90) { hide(); return; }
+    tries++;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  window.addEventListener('keydown', hide, { once: true });
+  window.addEventListener('mousedown', hide, { once: true });
+</script>
+</body>
+</html>
